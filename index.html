@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense Tracker</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self';">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar">
+      <div id="sidebar-header">
+        <button id="sidebar-toggle" title="Toggle sidebar">
+          <span class="material-icons">menu</span>
+        </button>
+        <span class="material-icons" id="app-icon">account_balance_wallet</span>
+        <h1 id="app-title">Expense Tracker</h1>
+      </div>
+      <nav id="nav">
+        <button class="nav-item active" data-view="expenses" tabindex="0">
+          <span class="material-icons">list</span> <span class="nav-label">Expenses</span>
+        </button>
+        <button class="nav-item" data-view="reports" tabindex="0">
+          <span class="material-icons">bar_chart</span> <span class="nav-label">Reports</span>
+        </button>
+        <button class="nav-item" data-view="categories" tabindex="0">
+          <span class="material-icons">category</span> <span class="nav-label">Categories</span>
+        </button>
+        <button class="nav-item" data-view="audit" tabindex="0">
+          <span class="material-icons">history</span> <span class="nav-label">Audit Log</span>
+        </button>
+        <button class="nav-item" data-view="settings" tabindex="0">
+          <span class="material-icons">settings</span> <span class="nav-label">Settings</span>
+        </button>
+      </nav>
+      <div id="sidebar-footer">
+        <span id="role-badge">Owner</span>
+      </div>
+    </aside>
+    <main id="main">
+      <header id="main-header">
+        <div id="header-title-area">
+          <span class="material-icons" id="header-icon">search</span>
+          <input type="text" id="global-search" placeholder="Search expenses..." disabled />
+        </div>
+        <div id="header-actions">
+          <button id="import-btn" title="Import CSV"><span class="material-icons">file_upload</span></button>
+          <button id="export-btn" title="Export CSV"><span class="material-icons">file_download</span></button>
+          <button id="backup-btn" title="Backup"><span class="material-icons">backup</span></button>
+          <button id="restore-btn" title="Restore"><span class="material-icons">restore</span></button>
+        </div>
+        <div id="window-controls">
+          <button id="minimize-btn" title="Minimize" class="win-control"><span class="material-icons">remove</span></button>
+          <button id="maximize-btn" title="Maximize" class="win-control"><span class="material-icons">crop_square</span></button>
+          <button id="close-btn" title="Close" class="win-control"><span class="material-icons">close</span></button>
+        </div>
+      </header>
+      <div id="content">
+        <!-- Views loaded dynamically -->
+      </div>
+    </main>
+  </div>
+  <div id="toast-container"></div>
+  <script src="renderer.js"></script>
+</body>
+</html>
